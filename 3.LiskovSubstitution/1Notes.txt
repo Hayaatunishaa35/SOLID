@@ -1,0 +1,27 @@
+LSP : child class should be substitutable for the parent class
+
+If B is a subclass of A, then we should be able to use B's object in place of A's object without breaking the behaviour of the program
+
+But their might me some scenarios when LSP fails
+To handle this problem we have a few rules called-
+
+1) Signature Rule
+2) Property Rule
+3) Method Rule
+
+broad -> refers to the parent class
+narrow -> refers to the child class
+
+1) Signature Rule -> The subclass method's signature must be compatible with the parent's method signature (parameter type, return type, exception)
+  a) Method Argument rule -> The argument/s type in the parent class method and child class method must be same or broader in the child class.
+  b) Return type rule -> The return type of the parent class method and child class method must be same or narrower in the child class.
+  c) Exception rule -> The exception type in the parent class method and child class method must be same or narrower in the child class.
+
+2) Property Rule -> Subclass should not violate the meaning or consistency of the parent's properties.
+  a) Class Invariant -> The rules set by parent class for a property/variable must be followed or stengthen by child class. 
+  b) History Constraint -> The child class must not change the history or evolution of an object’s/properties'/methods' state in a way that contradicts the behavior of the parent class.
+
+
+3) Method Rule -> When subclass overrides a method from its parent class, it must behave in a way that does not break what the parent promised
+  a) Pre Condition -> A condition which must be true before the method runs, subclass must not make it stricter.
+  b) Post Condition -> A condition which must be true after method runs, subclass must not make it weaker.
